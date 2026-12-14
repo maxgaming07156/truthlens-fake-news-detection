@@ -390,21 +390,22 @@ app.include_router(api_router, prefix="/api")
 app.include_router(api_router, include_in_schema=False)
 
 
-# Serve static frontend assets when running locally outside Vercel
-if not os.getenv("VERCEL"):
-    css_dir = PROJECT_ROOT / "css"
-    js_dir = PROJECT_ROOT / "js"
-    if css_dir.exists():
-        app.mount("/css", StaticFiles(directory=str(css_dir)), name="css")
-    if js_dir.exists():
-        app.mount("/js", StaticFiles(directory=str(js_dir)), name="js")
+# Serve static frontend assets (works both locally and in Vercel FastAPI framework mode)
+static_root = PROJECT_ROOT / "public" if (PROJECT_ROOT / "public" / "index.html").exists() else PROJECT_ROOT
+css_dir = static_root / "css"
+js_dir = static_root / "js"
+if css_dir.exists():
+    app.mount("/css", StaticFiles(directory=str(css_dir)), name="css")
+if js_dir.exists():
+    app.mount("/js", StaticFiles(directory=str(js_dir)), name="js")
 
-    @app.get("/", include_in_schema=False)
-    def serve_index():
-        index_path = PROJECT_ROOT / "index.html"
-        if index_path.exists():
-            return FileResponse(str(index_path))
-        return {"message": "TruthLens API is running. Visit /api/docs for OpenAPI documentation."}
+
+@app.get("/", include_in_schema=False)
+def serve_index():
+    index_path = static_root / "index.html"
+    if index_path.exists():
+        return FileResponse(str(index_path))
+    return {"message": "TruthLens API is running. Visit /api/docs for OpenAPI documentation."}
 
 
 if __name__ == "__main__":
