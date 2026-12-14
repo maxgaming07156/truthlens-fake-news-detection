@@ -27,6 +27,38 @@
     if (e.key === 'Escape') setMenu(false);
   });
 
+  /* ---------- Sticky header scroll treatment & active nav spy ---------- */
+  const siteHeader = $('#siteHeader');
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+  const observedSections = navAnchors
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  function updateHeaderScroll() {
+    if (siteHeader) siteHeader.classList.toggle('scrolled', window.scrollY > 16);
+  }
+  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+  updateHeaderScroll();
+
+  if ('IntersectionObserver' in window && observedSections.length) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const activeHref = `#${entry.target.id}`;
+          navAnchors.forEach((a) => {
+            const isMatch = a.getAttribute('href') === activeHref;
+            a.classList.toggle('active', isMatch);
+            if (isMatch) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+          });
+        });
+      },
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
+    );
+    observedSections.forEach((sec) => navObserver.observe(sec));
+  }
+
   /* ---------- Smooth scrolling ---------- */
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {

@@ -1,13 +1,42 @@
 /**
- * TruthLens — Model Insights Dashboard
+ * TruthLens — Model Insights Dashboard (Dark Editorial Theme)
  *
  * Fetches real evaluation metrics, model comparison results, dataset class
  * distribution, confusion matrix, and global influential features from the
- * Python backend and renders Chart.js visualizations.
+ * Python backend and renders dark-themed Chart.js visualizations.
  */
 (function () {
   const { API_BASE_URL, REQUEST_TIMEOUT_MS } = window.TRUTHLENS_CONFIG;
   const charts = {};
+
+  // Dark editorial Chart.js palette tokens
+  const THEME = {
+    text: '#F5F5F7',
+    textSecondary: '#9A9DAA',
+    grid: 'rgba(255, 255, 255, 0.07)',
+    surface: '#141722',
+    tooltipBg: '#1A1E2C',
+    tooltipBorder: 'rgba(255, 255, 255, 0.14)',
+    accent: '#9B8CFF',
+    accentLight: '#B7ABFF',
+    cyan: '#5CC8FF',
+    real: '#35C98A',
+    fake: '#FF6678',
+    fontBody: 'Inter, system-ui, sans-serif',
+    fontMono: 'JetBrains Mono, ui-monospace, monospace',
+  };
+
+  const COMMON_TOOLTIP = {
+    backgroundColor: THEME.tooltipBg,
+    borderColor: THEME.tooltipBorder,
+    borderWidth: 1,
+    titleColor: THEME.text,
+    bodyColor: THEME.textSecondary,
+    padding: 10,
+    cornerRadius: 8,
+    titleFont: { family: THEME.fontBody, size: 12, weight: '600' },
+    bodyFont: { family: THEME.fontMono, size: 12 },
+  };
 
   function fmtPct(value) {
     if (typeof value !== 'number' || Number.isNaN(value)) return '—';
@@ -59,7 +88,7 @@
     document.getElementById('kpiDatasetSub').textContent =
       `${fmtInt(datasetData.raw_records)} raw → ${fmtInt(datasetData.duplicates_removed)} duplicates removed`;
 
-    // Also update the live Statistics banner with real backend measurements
+    // Update the live Statistics strip with real backend measurements
     const statAcc = document.getElementById('statAccuracy');
     const statRecords = document.getElementById('statRecords');
     const statModels = document.getElementById('statModels');
@@ -88,9 +117,9 @@
         datasets: [
           {
             data: [datasetData.real_count, datasetData.fake_count],
-            backgroundColor: ['#15803D', '#DC2626'],
-            borderColor: '#FFFFFF',
-            borderWidth: 3,
+            backgroundColor: [THEME.real, THEME.fake],
+            borderColor: THEME.surface,
+            borderWidth: 4,
             hoverOffset: 6,
           },
         ],
@@ -98,17 +127,23 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        cutout: '62%',
+        cutout: '66%',
         plugins: {
+          tooltip: COMMON_TOOLTIP,
           legend: {
             position: 'bottom',
-            labels: { padding: 16, font: { family: 'Inter, sans-serif', size: 12, weight: '600' } },
+            labels: {
+              color: THEME.textSecondary,
+              padding: 18,
+              usePointStyle: true,
+              pointStyle: 'circle',
+              font: { family: THEME.fontMono, size: 11 },
+            },
           },
         },
       },
     });
 
-    // Populate provenance metadata safely
     const list = document.getElementById('datasetMetaList');
     if (!list) return;
     list.replaceChildren();
@@ -117,7 +152,7 @@
       { dt: 'Dataset', dd: datasetData.source.name },
       { dt: 'License', dd: datasetData.source.license },
       { dt: 'Train / Test Split', dd: `${fmtInt(datasetData.train_records)} train / ${fmtInt(datasetData.test_records)} test (80/20 stratified)` },
-      { dt: 'Deduplication', dd: `${fmtInt(datasetData.duplicates_removed)} duplicates & ${fmtInt(datasetData.short_or_empty_removed)} empty/short rows removed` },
+      { dt: 'Deduplication', dd: `${fmtInt(datasetData.duplicates_removed)} duplicates & ${fmtInt(datasetData.short_or_empty_removed)} empty/short removed` },
       { dt: 'Kaggle Page', link: datasetData.source.kaggle_url, text: 'saurabhshahane/fake-news-classification' },
       { dt: 'Archive Mirror', link: datasetData.source.download_mirror_url, text: 'Hugging Face · davanstrien/WELFake' },
     ];
@@ -146,7 +181,6 @@
     const models = comparisonData.models || [];
     const labels = models.map((m) => m.model_name);
 
-    // 1. Grouped Accuracy / Precision / Recall / F1 chart
     const ctx = document.getElementById('modelComparisonChart');
     if (ctx && typeof Chart !== 'undefined') {
       destroyChart('modelComparisonChart');
@@ -158,26 +192,26 @@
             {
               label: 'Accuracy',
               data: models.map((m) => Number((m.accuracy * 100).toFixed(2))),
-              backgroundColor: '#2563EB',
-              borderRadius: 6,
+              backgroundColor: THEME.accent,
+              borderRadius: 5,
             },
             {
               label: 'Precision',
               data: models.map((m) => Number((m.precision * 100).toFixed(2))),
-              backgroundColor: '#06B6D4',
-              borderRadius: 6,
+              backgroundColor: THEME.cyan,
+              borderRadius: 5,
             },
             {
               label: 'Recall',
               data: models.map((m) => Number((m.recall * 100).toFixed(2))),
-              backgroundColor: '#0EA5E9',
-              borderRadius: 6,
+              backgroundColor: '#7C93FF',
+              borderRadius: 5,
             },
             {
               label: 'F1-Score',
               data: models.map((m) => Number((m.f1_score * 100).toFixed(2))),
-              backgroundColor: '#15803D',
-              borderRadius: 6,
+              backgroundColor: THEME.real,
+              borderRadius: 5,
             },
           ],
         },
@@ -188,16 +222,38 @@
             y: {
               min: 50,
               max: 100,
-              ticks: { callback: (v) => `${v}%` },
-              grid: { color: '#E2E8F0' },
+              ticks: {
+                color: THEME.textSecondary,
+                font: { family: THEME.fontMono, size: 11 },
+                callback: (v) => `${v}%`,
+              },
+              grid: { color: THEME.grid },
+              border: { display: false },
             },
-            x: { grid: { display: false } },
+            x: {
+              ticks: {
+                color: THEME.text,
+                font: { family: THEME.fontBody, size: 12, weight: '500' },
+              },
+              grid: { display: false },
+              border: { color: THEME.grid },
+            },
           },
           plugins: {
-            legend: { position: 'bottom' },
             tooltip: {
+              ...COMMON_TOOLTIP,
               callbacks: {
                 label: (ctxItem) => `${ctxItem.dataset.label}: ${ctxItem.parsed.y}%`,
+              },
+            },
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: THEME.textSecondary,
+                padding: 16,
+                usePointStyle: true,
+                pointStyle: 'circle',
+                font: { family: THEME.fontBody, size: 12 },
               },
             },
           },
@@ -205,7 +261,6 @@
       });
     }
 
-    // 2. Comparison Table
     const tbody = document.getElementById('comparisonTableBody');
     if (!tbody) return;
     tbody.replaceChildren();
@@ -253,15 +308,21 @@
       const el = document.getElementById(id);
       if (!el) return;
       const pct = ((count / total) * 100).toFixed(1);
-      const alpha = 0.14 + (count / maxVal) * 0.72;
+      const ratio = count / maxVal;
+      const alpha = 0.08 + ratio * 0.28;
+
       el.style.background = isCorrect
-        ? `rgba(21, 128, 61, ${alpha.toFixed(2)})`
-        : `rgba(220, 38, 38, ${Math.max(0.12, alpha * 0.75).toFixed(2)})`;
-      el.style.color = alpha > 0.55 ? '#FFFFFF' : '#0B1220';
+        ? `rgba(53, 201, 138, ${alpha.toFixed(2)})`
+        : `rgba(255, 102, 120, ${Math.max(0.08, alpha * 0.9).toFixed(2)})`;
+      el.style.borderColor = isCorrect
+        ? 'rgba(53, 201, 138, 0.35)'
+        : 'rgba(255, 102, 120, 0.32)';
+      el.style.color = '#F5F5F7';
 
       el.replaceChildren();
       const strong = document.createElement('strong');
       strong.textContent = fmtInt(count);
+      strong.style.color = isCorrect ? THEME.real : THEME.fake;
       const span = document.createElement('span');
       span.textContent = label;
       const small = document.createElement('small');
@@ -284,7 +345,6 @@
     const fakeTop = (tf.fake_indicators || []).slice(0, 10);
     const realTop = (tf.real_indicators || []).slice(0, 10);
 
-    // Build diverging horizontal bar chart: REAL weights negative (left), FAKE weights positive (right)
     const combinedLabels = [
       ...fakeTop.map((x) => x.term),
       ...realTop.map((x) => x.term),
@@ -294,8 +354,8 @@
       ...realTop.map((x) => -x.weight),
     ];
     const combinedColors = [
-      ...fakeTop.map(() => 'rgba(220, 38, 38, 0.85)'),
-      ...realTop.map(() => 'rgba(21, 128, 61, 0.85)'),
+      ...fakeTop.map(() => 'rgba(255, 102, 120, 0.85)'),
+      ...realTop.map(() => 'rgba(53, 201, 138, 0.85)'),
     ];
 
     charts.topFeaturesChart = new Chart(ctx, {
@@ -304,7 +364,7 @@
         labels: combinedLabels,
         datasets: [
           {
-            label: 'Learned Weight (Red = FAKE, Green = REAL)',
+            label: 'Learned Weight',
             data: combinedValues,
             backgroundColor: combinedColors,
             borderRadius: 4,
@@ -317,21 +377,32 @@
         maintainAspectRatio: false,
         scales: {
           x: {
-            grid: { color: '#E2E8F0' },
+            ticks: {
+              color: THEME.textSecondary,
+              font: { family: THEME.fontMono, size: 11 },
+            },
+            grid: { color: THEME.grid },
+            border: { display: false },
             title: {
               display: true,
               text: '← Stronger REAL Indicator   |   Stronger FAKE Indicator →',
-              font: { size: 11, weight: '600' },
+              color: THEME.textSecondary,
+              font: { family: THEME.fontMono, size: 11 },
             },
           },
           y: {
             grid: { display: false },
-            ticks: { font: { size: 11, weight: '600' } },
+            border: { color: THEME.grid },
+            ticks: {
+              color: THEME.text,
+              font: { family: THEME.fontMono, size: 11 },
+            },
           },
         },
         plugins: {
           legend: { display: false },
           tooltip: {
+            ...COMMON_TOOLTIP,
             callbacks: {
               label: (item) => {
                 const v = item.parsed.x;
