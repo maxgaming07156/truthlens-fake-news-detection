@@ -1,0 +1,471 @@
+{
+  "generated_at_utc": "2026-12-14T18:07:46.502405+00:00",
+  "best_model": "Logistic Regression",
+  "selection_criterion": "Highest held-out test macro F1-score",
+  "tfidf_config": {
+    "max_features": 25000,
+    "vocabulary_size": 25000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 3,
+    "max_df": 0.95,
+    "sublinear_tf": true,
+    "stop_words": "english"
+  },
+  "dataset": {
+    "source": {
+      "name": "WELFake Dataset (Word Embedding over Linguistic Features for Fake News Detection)",
+      "authors": "Pawan Kumar Verma, Prateek Agrawal, Ivone Amorim, Radu Prodan (2021)",
+      "publication": "IEEE Transactions on Computational Social Systems, Vol. 8, Issue 4",
+      "original_sources": [
+        "Kaggle Fake News Dataset",
+        "McIntire Fake News Dataset",
+        "Reuters News Corpus",
+        "BuzzFeed Political News Dataset"
+      ],
+      "kaggle_url": "https://www.kaggle.com/datasets/saurabhshahane/fake-news-classification",
+      "zenodo_url": "https://zenodo.org/records/4561971",
+      "download_mirror_url": "https://huggingface.co/datasets/davanstrien/WELFake",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "note": "Downloaded via the public Hugging Face Parquet mirror of the Zenodo/Kaggle WELFake dataset so the project reproduces without requiring private Kaggle API keys."
+    },
+    "label_mapping": {
+      "0": "REAL (credible news reporting)",
+      "1": "FAKE (misleading, fabricated, or unreliable news)"
+    },
+    "raw_records": 72134,
+    "missing_title_count": 558,
+    "missing_text_count": 39,
+    "short_or_empty_removed": 181,
+    "duplicates_removed": 8500,
+    "cleaned_records": 63453,
+    "real_count": 34767,
+    "fake_count": 28686,
+    "real_percentage": 54.79,
+    "fake_percentage": 45.21,
+    "cleaned_file": "backend/data/welfake_cleaned.parquet",
+    "train_records": 50762,
+    "test_records": 12691,
+    "test_split_ratio": 0.2,
+    "random_seed": 42
+  },
+  "best_model_metrics": {
+    "model_name": "Logistic Regression",
+    "accuracy": 0.9673,
+    "precision": 0.9672,
+    "recall": 0.9667,
+    "f1_score": 0.967,
+    "roc_auc": 0.9954,
+    "train_accuracy": 0.9821,
+    "training_time_sec": 0.37,
+    "per_class": {
+      "REAL": {
+        "precision": 0.9678,
+        "recall": 0.9727,
+        "f1_score": 0.9702,
+        "support": 6954
+      },
+      "FAKE": {
+        "precision": 0.9667,
+        "recall": 0.9608,
+        "f1_score": 0.9637,
+        "support": 5737
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "REAL",
+        "FAKE"
+      ],
+      "matrix": [
+        [
+          6764,
+          190
+        ],
+        [
+          225,
+          5512
+        ]
+      ],
+      "true_real": 6764,
+      "false_fake": 190,
+      "false_real": 225,
+      "true_fake": 5512
+    },
+    "classification_report": {
+      "REAL": {
+        "precision": 0.9678065531549578,
+        "recall": 0.9726775956284153,
+        "f1-score": 0.970235960697124,
+        "support": 6954.0
+      },
+      "FAKE": {
+        "precision": 0.966678358470712,
+        "recall": 0.9607808959386439,
+        "f1-score": 0.963720604947985,
+        "support": 5737.0
+      },
+      "accuracy": 0.9672996611772122,
+      "macro avg": {
+        "precision": 0.967242455812835,
+        "recall": 0.9667292457835296,
+        "f1-score": 0.9669782828225545,
+        "support": 12691.0
+      },
+      "weighted avg": {
+        "precision": 0.9672965497743323,
+        "recall": 0.9672996611772122,
+        "f1-score": 0.9672906769580325,
+        "support": 12691.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n        REAL     0.9678    0.9727    0.9702      6954\n        FAKE     0.9667    0.9608    0.9637      5737\n\n    accuracy                         0.9673     12691\n   macro avg     0.9672    0.9667    0.9670     12691\nweighted avg     0.9673    0.9673    0.9673     12691\n"
+  },
+  "model_comparison": [
+    {
+      "model_name": "Logistic Regression",
+      "accuracy": 0.9673,
+      "precision": 0.9672,
+      "recall": 0.9667,
+      "f1_score": 0.967,
+      "roc_auc": 0.9954,
+      "train_accuracy": 0.9821,
+      "training_time_sec": 0.37,
+      "per_class": {
+        "REAL": {
+          "precision": 0.9678,
+          "recall": 0.9727,
+          "f1_score": 0.9702,
+          "support": 6954
+        },
+        "FAKE": {
+          "precision": 0.9667,
+          "recall": 0.9608,
+          "f1_score": 0.9637,
+          "support": 5737
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "REAL",
+          "FAKE"
+        ],
+        "matrix": [
+          [
+            6764,
+            190
+          ],
+          [
+            225,
+            5512
+          ]
+        ],
+        "true_real": 6764,
+        "false_fake": 190,
+        "false_real": 225,
+        "true_fake": 5512
+      },
+      "classification_report": {
+        "REAL": {
+          "precision": 0.9678065531549578,
+          "recall": 0.9726775956284153,
+          "f1-score": 0.970235960697124,
+          "support": 6954.0
+        },
+        "FAKE": {
+          "precision": 0.966678358470712,
+          "recall": 0.9607808959386439,
+          "f1-score": 0.963720604947985,
+          "support": 5737.0
+        },
+        "accuracy": 0.9672996611772122,
+        "macro avg": {
+          "precision": 0.967242455812835,
+          "recall": 0.9667292457835296,
+          "f1-score": 0.9669782828225545,
+          "support": 12691.0
+        },
+        "weighted avg": {
+          "precision": 0.9672965497743323,
+          "recall": 0.9672996611772122,
+          "f1-score": 0.9672906769580325,
+          "support": 12691.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n        REAL     0.9678    0.9727    0.9702      6954\n        FAKE     0.9667    0.9608    0.9637      5737\n\n    accuracy                         0.9673     12691\n   macro avg     0.9672    0.9667    0.9670     12691\nweighted avg     0.9673    0.9673    0.9673     12691\n"
+    },
+    {
+      "model_name": "Multinomial Naive Bayes",
+      "accuracy": 0.8884,
+      "precision": 0.887,
+      "recall": 0.8887,
+      "f1_score": 0.8877,
+      "roc_auc": 0.9563,
+      "train_accuracy": 0.8993,
+      "training_time_sec": 0.02,
+      "per_class": {
+        "REAL": {
+          "precision": 0.9082,
+          "recall": 0.886,
+          "f1_score": 0.8969,
+          "support": 6954
+        },
+        "FAKE": {
+          "precision": 0.8658,
+          "recall": 0.8914,
+          "f1_score": 0.8784,
+          "support": 5737
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "REAL",
+          "FAKE"
+        ],
+        "matrix": [
+          [
+            6161,
+            793
+          ],
+          [
+            623,
+            5114
+          ]
+        ],
+        "true_real": 6161,
+        "false_fake": 793,
+        "false_real": 623,
+        "true_fake": 5114
+      },
+      "classification_report": {
+        "REAL": {
+          "precision": 0.9081662735849056,
+          "recall": 0.8859649122807017,
+          "f1-score": 0.8969282282719464,
+          "support": 6954.0
+        },
+        "FAKE": {
+          "precision": 0.8657524970374132,
+          "recall": 0.8914066585323339,
+          "f1-score": 0.878392305049811,
+          "support": 5737.0
+        },
+        "accuracy": 0.8884248680167047,
+        "macro avg": {
+          "precision": 0.8869593853111595,
+          "recall": 0.8886857854065178,
+          "f1-score": 0.8876602666608787,
+          "support": 12691.0
+        },
+        "weighted avg": {
+          "precision": 0.8889930141055136,
+          "recall": 0.8884248680167047,
+          "f1-score": 0.8885490153237634,
+          "support": 12691.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n        REAL     0.9082    0.8860    0.8969      6954\n        FAKE     0.8658    0.8914    0.8784      5737\n\n    accuracy                         0.8884     12691\n   macro avg     0.8870    0.8887    0.8877     12691\nweighted avg     0.8890    0.8884    0.8885     12691\n"
+    },
+    {
+      "model_name": "Random Forest",
+      "accuracy": 0.9439,
+      "precision": 0.9444,
+      "recall": 0.9423,
+      "f1_score": 0.9432,
+      "roc_auc": 0.9884,
+      "train_accuracy": 0.9915,
+      "training_time_sec": 5.08,
+      "per_class": {
+        "REAL": {
+          "precision": 0.9398,
+          "recall": 0.959,
+          "f1_score": 0.9493,
+          "support": 6954
+        },
+        "FAKE": {
+          "precision": 0.9491,
+          "recall": 0.9256,
+          "f1_score": 0.9372,
+          "support": 5737
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "REAL",
+          "FAKE"
+        ],
+        "matrix": [
+          [
+            6669,
+            285
+          ],
+          [
+            427,
+            5310
+          ]
+        ],
+        "true_real": 6669,
+        "false_fake": 285,
+        "false_real": 427,
+        "true_fake": 5310
+      },
+      "classification_report": {
+        "REAL": {
+          "precision": 0.9398252536640361,
+          "recall": 0.9590163934426229,
+          "f1-score": 0.9493238434163701,
+          "support": 6954.0
+        },
+        "FAKE": {
+          "precision": 0.9490616621983914,
+          "recall": 0.9255708558480041,
+          "f1-score": 0.937169078715143,
+          "support": 5737.0
+        },
+        "accuracy": 0.943897250019699,
+        "macro avg": {
+          "precision": 0.9444434579312138,
+          "recall": 0.9422936246453135,
+          "f1-score": 0.9432464610657565,
+          "support": 12691.0
+        },
+        "weighted avg": {
+          "precision": 0.9440005964866346,
+          "recall": 0.943897250019699,
+          "f1-score": 0.9438292499965498,
+          "support": 12691.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n        REAL     0.9398    0.9590    0.9493      6954\n        FAKE     0.9491    0.9256    0.9372      5737\n\n    accuracy                         0.9439     12691\n   macro avg     0.9444    0.9423    0.9432     12691\nweighted avg     0.9440    0.9439    0.9438     12691\n"
+    }
+  ],
+  "top_features": {
+    "method": "logistic_regression_coefficients",
+    "fake_indicators": [
+      {
+        "term": "october",
+        "weight": 10.9407
+      },
+      {
+        "term": "video",
+        "weight": 10.8792
+      },
+      {
+        "term": "november",
+        "weight": 9.4605
+      },
+      {
+        "term": "featured image",
+        "weight": 9.0944
+      },
+      {
+        "term": "image",
+        "weight": 8.6764
+      },
+      {
+        "term": "don",
+        "weight": 8.5468
+      },
+      {
+        "term": "featured",
+        "weight": 8.2872
+      },
+      {
+        "term": "didn",
+        "weight": 7.79
+      },
+      {
+        "term": "ve",
+        "weight": 7.1066
+      },
+      {
+        "term": "twitter com",
+        "weight": 6.9572
+      },
+      {
+        "term": "read",
+        "weight": 6.8611
+      },
+      {
+        "term": "hillary",
+        "weight": 6.7966
+      },
+      {
+        "term": "doesn",
+        "weight": 6.6878
+      },
+      {
+        "term": "just",
+        "weight": 6.481
+      },
+      {
+        "term": "breaking",
+        "weight": 6.2055
+      }
+    ],
+    "real_indicators": [
+      {
+        "term": "reuters",
+        "weight": 28.789
+      },
+      {
+        "term": "breitbart",
+        "weight": 17.8836
+      },
+      {
+        "term": "said",
+        "weight": 15.7722
+      },
+      {
+        "term": "washington reuters",
+        "weight": 10.596
+      },
+      {
+        "term": "president donald",
+        "weight": 9.302
+      },
+      {
+        "term": "trump's",
+        "weight": 8.9164
+      },
+      {
+        "term": "twitter",
+        "weight": 8.7247
+      },
+      {
+        "term": "follow",
+        "weight": 7.9802
+      },
+      {
+        "term": "york times",
+        "weight": 7.4236
+      },
+      {
+        "term": "it's",
+        "weight": 6.5408
+      },
+      {
+        "term": "https",
+        "weight": 6.0648
+      },
+      {
+        "term": "thursday",
+        "weight": 5.8086
+      },
+      {
+        "term": "friday",
+        "weight": 5.5213
+      },
+      {
+        "term": "sunday",
+        "weight": 5.3117
+      },
+      {
+        "term": "monday",
+        "weight": 5.2155
+      }
+    ]
+  }
+}

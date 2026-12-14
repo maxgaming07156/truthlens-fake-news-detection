@@ -1,0 +1,15 @@
+# Exclude virtual environments, caches, and large offline training datasets
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.DS_Store
+*.log
+.env
+.env.local
+
+# Do NOT upload 384 MB raw/cleaned training Parquet files to Vercel production
+backend/data/*.parquet
+backend/data/*.csv

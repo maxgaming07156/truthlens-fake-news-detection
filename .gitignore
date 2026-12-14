@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vercel/
+public/
+.env
+.env.local
+.DS_Store
+*.log
+
+# Large downloadable training datasets (reproducible via backend/download_dataset.py)
+backend/data/*.parquet
+backend/data/*.csv

@@ -1,0 +1,16 @@
+{
+  "name": "WELFake Dataset (Word Embedding over Linguistic Features for Fake News Detection)",
+  "authors": "Pawan Kumar Verma, Prateek Agrawal, Ivone Amorim, Radu Prodan (2021)",
+  "publication": "IEEE Transactions on Computational Social Systems, Vol. 8, Issue 4",
+  "original_sources": [
+    "Kaggle Fake News Dataset",
+    "McIntire Fake News Dataset",
+    "Reuters News Corpus",
+    "BuzzFeed Political News Dataset"
+  ],
+  "kaggle_url": "https://www.kaggle.com/datasets/saurabhshahane/fake-news-classification",
+  "zenodo_url": "https://zenodo.org/records/4561971",
+  "download_mirror_url": "https://huggingface.co/datasets/davanstrien/WELFake",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "note": "Downloaded via the public Hugging Face Parquet mirror of the Zenodo/Kaggle WELFake dataset so the project reproduces without requiring private Kaggle API keys."
+}

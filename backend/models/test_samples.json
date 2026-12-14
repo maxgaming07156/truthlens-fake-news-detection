@@ -1,0 +1,34 @@
+[
+  {
+    "id": "real_1",
+    "button_label": "Test Real #1",
+    "true_label": "REAL",
+    "title": "Iranian Director Asghar Farhadi Won\u2019t Attend Oscar Ceremony - The New York Times",
+    "text": "Iranian Director Asghar Farhadi Won\u2019t Attend Oscar Ceremony - The New York Times. TEHRAN  \u2014   The Iranian director Asghar Farhadi, whose film \u201cThe Salesman\u201d is nominated for an Academy Award for best   movie, said on Sunday that he would not attend the Oscars ceremony next month even if he were granted an exception to President Trump\u2019s visa ban for citizens from Iran and several other predominantly Muslim countries. Mr. Farhadi said he had planned to attend the Feb. 26 ceremony in Los Angeles and while there bring attention to a decision he called \u201cunjust. \u201d But the executive order signed by President Trump on Friday presented \u201cifs and buts which are in no way acceptable to me even if exceptions were to be made for my trip,\u201d he said in a statement to The New York Times. The executive order blocked entry into the United States for 90 days for citizens of Iran, Iraq, Libya, Somalia, Sudan, Syria and Yemen. It also suspended entry of all refugees for 120 days and barred Syrian refugees indefinitely. Here is Mr.",
+    "origin": "WELFake held-out test split (20% unseen test set)"
+  },
+  {
+    "id": "real_2",
+    "button_label": "Test Real #2",
+    "true_label": "REAL",
+    "title": "Jake Gyllenhaal on His Return to Broadway: Not So Fast - The New York Times",
+    "text": "Jake Gyllenhaal on His Return to Broadway: Not So Fast - The New York Times. Jake Gyllenhaal is delaying his return to Broadway. A revival of Lanford Wilson\u2019s \u201cBurn This,\u201d starring Mr. Gyllenhaal, that was scheduled to begin performances in February at a    Hudson Theater, is instead being postponed, the producers Stacey Mindich and Jessica R. Jenen said in a brief statement Friday evening. They said the postponement was \u201cdue to scheduling conflicts with the show\u2019s star,\u201d and that \u201cthe show is now aiming for its Broadway bow during the   season. \u201d Mr. Gyllenhaal, primarily known for his work on film, has appeared on Broadway once before, in \u201cConstellations,\u201d a   play by Nick Payne, which ran for three months in 2014 and 2015. The Ambassador Theater Group, which is reconverting the Hudson from a hotel event space into a theater, said it plans to announce another production soon. Mr.",
+    "origin": "WELFake held-out test split (20% unseen test set)"
+  },
+  {
+    "id": "fake_1",
+    "button_label": "Test Fake #1",
+    "true_label": "FAKE",
+    "title": "Watch The Moment The Daily Show Realized Trump Won; This Was Probably ALL Of Us (VIDEO)",
+    "text": "Watch The Moment The Daily Show Realized Trump Won; This Was Probably ALL Of Us (VIDEO). Election night on November 8, took everyone by surprise. The polls showed Hillary Clinton up pretty much everywhere she needed to be, yet Donald Trump still somehow squeezed out a victory.We saw the shock first hand, the same shock that likely overtook everyone, live on The Daily Show with Trevor Noah s coverage of the election. They really didn t seem to believe how close the race had become.After Noah asks  senior Hillary correspondent  Desi Lydic about how the Clinton campaign is holding up on election night, she responded with: We will just have to wait a little longer than expected to find out if America prefers a competent sane woman or a misogynist troll doll. Unfortunately, we all now how that turned out, and even The Daily Show s  senior political correspondent  Jordan Klepper, who was supposedly at the Trump rally really couldn t believe what was going on, and joked about how everyone there assumed they were going to lose and was ready to blame it on being  rigged.",
+    "origin": "WELFake held-out test split (20% unseen test set)"
+  },
+  {
+    "id": "fake_2",
+    "button_label": "Test Fake #2",
+    "true_label": "FAKE",
+    "title": "Donald Trump\u2019s TRILLION Dollar Bombshell",
+    "text": "Donald Trump\u2019s TRILLION Dollar Bombshell. 21st Century Wire says Is this the biggest new nugget to be found in Trump s joint address from last night?In the following video, Stuart J. Hooper examines Trump s promise to ask Congress for a one trillion dollar fund to rebuild America s infrastructure.Is it possible that this will create millions of jobs? But what of the potential problems that might emerge from the fact that it will be a public-private partnership? Let us know in the comments below.Watch the video here: READ MORE TRUMP NEWS AT: 21st Century Wire Trump FilesSUPPORT 21WIRE  SUBSCRIBE & BECOME A MEMBER @21WIRE.TV",
+    "origin": "WELFake held-out test split (20% unseen test set)"
+  }
+]
